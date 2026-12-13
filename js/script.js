@@ -128,7 +128,17 @@ async function loadHolidays() {
 
 if (byId("event-form")) {
   byId("event-form").addEventListener("submit", searchEvents);
+
+  // Clear both filters and show all events.
+  byId("event-clear").addEventListener("click", function () {
+    byId("event-form").reset();
+    filterEvents();
+    byId("event-search").focus();
+  });
+
   byId("holiday-retry").addEventListener("click", loadHolidays);
+
+  filterEvents();
   loadHolidays();
 }
 
