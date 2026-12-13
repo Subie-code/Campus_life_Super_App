@@ -37,19 +37,39 @@ if (byId("weather-button")) {
 }
 
 // Filter the sample activities and load upcoming U.S. holidays.
-function searchEvents(event) {
-  event.preventDefault();
-  const query = byId("event-search").value.trim().toLowerCase();
-  const category = byId("event-category").value;
-  let count = 0;
+// Check the search words and category, then show matching events.
+function filterEvents() {
+  const searchText = byId("event-search").value.trim().toLowerCase();
+  const selectedCategory = byId("event-category").value;
+  let visibleCount = 0;
 
   for (const activity of document.querySelectorAll(".event")) {
-    const matchesText = activity.textContent.toLowerCase().includes(query);
-    const matchesCategory = !category || activity.dataset.category === category;
-    activity.hidden = !(matchesText && matchesCategory);
-    if (!activity.hidden) count++;
+    const eventText = activity.textContent.toLowerCase();
+    const matchesSearch = eventText.includes(searchText);
+    const matchesCategory =
+      selectedCategory === "" ||
+      activity.dataset.category === selectedCategory;
+
+    const showEvent = matchesSearch && matchesCategory;
+
+    activity.hidden = !showEvent;
+
+    if (showEvent) {
+      visibleCount++;
+    }
   }
-  byId("event-status").textContent = count ? `Events found: ${count}` : "No events found.";
+
+  if (visibleCount === 0) {
+    byId("event-status").textContent = "No events found.";
+  } else {
+    byId("event-status").textContent = "Events found: " + visibleCount;
+  }
+}
+
+// Stop the form from reloading the page.
+function searchEvents(event) {
+  event.preventDefault();
+  filterEvents();
 }
 
 async function loadHolidays() {
