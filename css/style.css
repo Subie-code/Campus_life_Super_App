@@ -93,9 +93,18 @@ h1 {
 .site-footer {
   border-top: 1px solid #ccdcd4;
 }
+/* stacks navigation and assignment controls on phones */
 @media (max-width: 575px) {
   .header-content {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  #task-form > div {
+    flex-direction: column;
+  }
+
+  #task-form button {
+    align-self: flex-start;
   }
 }
