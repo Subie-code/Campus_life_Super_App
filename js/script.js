@@ -261,7 +261,22 @@ function setupTasks() {
       name.className = "task-name";
       name.textContent = task.name;
       label.append(checkbox, name);
-      item.append(label);
+      // Delete this assignment and update the saved list.
+const removeButton = document.createElement("button");
+removeButton.type = "button";
+removeButton.className = "btn btn-outline-danger btn-sm mt-2";
+removeButton.textContent = "Delete";
+removeButton.setAttribute("aria-label", "Delete task: " + task.name);
+
+removeButton.addEventListener("click", function () {
+  const taskIndex = tasks.indexOf(task);
+  tasks.splice(taskIndex, 1);
+  saveTasks();
+  showTasks();
+  input.focus();
+});
+
+item.append(label, removeButton);
       list.append(item);
     }
     updateCount();
