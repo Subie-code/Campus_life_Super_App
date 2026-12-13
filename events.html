@@ -29,7 +29,13 @@
 <form id="event-form" class="row g-3 align-items-end mb-4">
 <div class="col-sm"><label for="event-search" class="form-label">Search events</label><input class="form-control" id="event-search" type="search"></div>
 <div class="col-sm"><label for="event-category" class="form-label">Category</label><select id="event-category" class="form-select"><option value="">All categories</option><option>School</option><option>Social</option></select></div>
-<div class="col-sm-auto"><button class="btn btn-primary">Search</button></div>
+<!-- Search events or clear both filters. -->
+<div class="col-sm-auto d-flex gap-2">
+  <button class="btn btn-primary" type="submit">Search</button>
+  <button class="btn btn-outline-secondary" id="event-clear" type="button">
+    Clear filters
+  </button>
+</div>
 </form>
 <p id="event-status" role="status"></p>
 <article class="event" data-category="School"><h3>Study Group</h3><p>Tuesday · 3 PM · Library</p><details><summary>Show details for Study Group</summary><p>Bring an assignment or a topic you want to work on with classmates.</p></details></article>
