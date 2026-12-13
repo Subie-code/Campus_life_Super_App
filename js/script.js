@@ -16,11 +16,39 @@ async function loadWeather() {
     if (!response.ok) throw new Error("Weather request failed");
     const data = await response.json();
     const code = data.current.weather_code;
-    let conditions = "Precipitation";
-    if (code === 0) conditions = "Clear";
-    else if (code < 4) conditions = "Cloudy";
-    else if (code < 50) conditions = "Fog";
-    else if (code >= 95) conditions = "Thunderstorms";
+// Change weather codes into descriptions.
+const weatherNames = {
+  0: "Clear",
+  1: "Mostly clear",
+  2: "Partly cloudy",
+  3: "Overcast",
+  45: "Fog",
+  48: "Freezing fog",
+  51: "Light drizzle",
+  53: "Drizzle",
+  55: "Heavy drizzle",
+  56: "Light freezing drizzle",
+  57: "Freezing drizzle",
+  61: "Light rain",
+  63: "Rain",
+  65: "Heavy rain",
+  66: "Light freezing rain",
+  67: "Freezing rain",
+  71: "Light snow",
+  73: "Snow",
+  75: "Heavy snow",
+  77: "Snow grains",
+  80: "Light rain showers",
+  81: "Rain showers",
+  82: "Heavy rain showers",
+  85: "Light snow showers",
+  86: "Heavy snow showers",
+  95: "Thunderstorms",
+  96: "Thunderstorms with hail",
+  99: "Thunderstorms with heavy hail"
+};
+
+const conditions = weatherNames[code] || "Conditions unavailable";
     weather.textContent = `${data.current.temperature_2m}°F · ${conditions} · High ${data.daily.temperature_2m_max[0]}°F · Low ${data.daily.temperature_2m_min[0]}°F`;
     button.textContent = "Refresh weather";
   } catch {
